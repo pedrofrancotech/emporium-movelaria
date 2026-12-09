@@ -24,7 +24,7 @@ const steps: Step[] = [
     title: 'Medição gratuita',
     description:
       'Um consultor visita o seu espaço para conferir medidas, luz e circulação. O projeto nasce junto com você, sem compromisso.',
-    note: `Visita sem custo na ${business.deliveryRegion}`,
+    note: `Visita sem custo em ${business.deliveryRegion}`,
   },
   {
     number: '03',

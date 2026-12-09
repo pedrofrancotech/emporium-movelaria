@@ -61,7 +61,7 @@ export function About() {
             aria-hidden="true"
             className="absolute -left-12 top-0 hidden text-[10px] uppercase tracking-[0.5em] text-luxury-cream/30 [writing-mode:vertical-rl] xl:block"
           >
-            Emporium · Ateliê de mobiliário · São Paulo
+            Emporium · Ateliê de mobiliário · Londrina, PR
           </p>
         </div>
 

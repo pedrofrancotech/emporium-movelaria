@@ -212,7 +212,7 @@ export function Contact() {
                   autoComplete="tel"
                   value={form.phone}
                   onChange={handleChange}
-                  placeholder="(11) 99999-9999"
+                  placeholder="(43) 98483-8451"
                   className="field"
                 />
               </div>

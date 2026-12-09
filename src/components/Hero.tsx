@@ -69,7 +69,7 @@ export function Hero() {
         >
           <motion.div variants={item} className="flex items-center gap-4">
             <span aria-hidden="true" className="h-px w-10 bg-accent-gold" />
-            <p className="eyebrow-light">Ateliê de mobiliário — São Paulo</p>
+            <p className="eyebrow-light">Ateliê de mobiliário — Londrina, PR</p>
           </motion.div>
 
           <motion.h1

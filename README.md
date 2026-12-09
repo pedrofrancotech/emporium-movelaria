@@ -21,19 +21,17 @@ npm run typecheck  # apenas checagem de tipos
 
 ## Antes de publicar
 
-Os dados de contato são placeholders e estão centralizados em `src/data/content.ts` (objeto `business`). Substitua:
+Os dados da empresa estão centralizados em `src/data/content.ts` (objeto `business`). Confirme antes de publicar:
 
-- `whatsappNumber` — apenas dígitos, com DDI e DDD (ex.: `5511987654321`).
-- `phoneDisplay`, `email`, `instagramHandle` e `instagramUrl`.
-- Endereço, horários e URLs de mapa (`mapsEmbedUrl` / `mapsUrl`).
-- `googleReviewsUrl` — link real do perfil no Google.
+- `email`, `instagramHandle` e `instagramUrl`.
+- URLs de mapa e de avaliações do Google, caso o perfil mude.
 - Os textos e URLs de imagens em `products`, `reviews` e `atelierImages`, se desejar usar fotos próprias.
 
 Também revise em `index.html`:
 
 - `<title>`, meta description, canonical, Open Graph e JSON-LD.
 - O `fetchpriority` / `preload` da imagem do hero.
-- O e-mail/telefone do schema `FurnitureStore`.
+- O telefone e o endereço do schema `FurnitureStore`.
 
 Se o domínio final for diferente de `emporiummovelaria.com.br`, atualize também as URLs absolutas em `public/robots.txt`, em `public/sitemap.xml` e no canonical/Open Graph de `index.html`.
 

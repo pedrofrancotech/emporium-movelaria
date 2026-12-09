@@ -33,57 +33,52 @@ function Stars({ rating }: { rating: number }) {
   )
 }
 
+function getInitials(name: string): string {
+  return name
+    .trim()
+    .split(/\s+/)
+    .map((part) => part.charAt(0))
+    .join('')
+    .slice(0, 3)
+    .toUpperCase()
+}
+
 function ReviewCard({ review }: { review: Review }) {
   return (
     <article
       data-review-card
       className="relative flex w-[68%] shrink-0 snap-start flex-col border border-luxury-black/[0.07] bg-white p-6 shadow-[0_24px_60px_-48px_rgba(26,26,26,0.55)] sm:w-[54%] sm:p-7 md:w-[46%] md:p-8 lg:w-[calc((100%-3rem)/3)]"
     >
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex items-center gap-3.5">
-          <img
-            src={review.avatarUrl}
-            alt=""
-            width={44}
-            height={44}
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-            className="h-11 w-11 rounded-full object-cover"
-          />
-          <div>
-            <div className="flex items-center gap-2">
-              <h3 className="text-[13px] font-medium leading-none text-luxury-black">
-                {review.name}
-              </h3>
-              <GoogleIcon className="h-3.5 w-3.5 shrink-0" />
-              <span className="sr-only">Avaliação publicada no Google</span>
-            </div>
-            <p className="mt-2 text-[10px] font-light text-neutral-gray">{review.date}</p>
-          </div>
-        </div>
-
+      <div className="flex items-center gap-3.5">
         <span
           aria-hidden="true"
-          className="select-none font-display text-5xl leading-[0.6] text-accent-gold/25"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sand/70 text-[10px] font-medium tracking-[0.08em] text-clay"
         >
-          ”
+          {getInitials(review.name)}
         </span>
+        <div>
+          <div className="flex items-center gap-2">
+            <h3 className="text-[13px] font-medium leading-none text-luxury-black">
+              {review.name}
+            </h3>
+            <GoogleIcon className="h-3.5 w-3.5 shrink-0" />
+            <span className="sr-only">Avaliação no Google</span>
+          </div>
+          <p className="mt-2 text-[10px] font-light text-neutral-gray">{review.date}</p>
+        </div>
       </div>
 
       <div className="mt-6">
         <Stars rating={review.rating} />
       </div>
 
-      <p className="mt-4 flex-1 font-display text-[1.1rem] font-light italic leading-[1.6] text-luxury-black/85 sm:text-[1.2rem] md:text-[1.25rem] md:leading-[1.65]">
-        “{review.comment}”
-      </p>
+      <div className="mt-4 flex-1" aria-hidden="true" />
 
       <div className="mt-7 flex items-center justify-between gap-4 border-t border-luxury-black/[0.07] pt-4">
         <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-neutral-gray/65">
-          Avaliação verificada
+          Avaliação no Google
         </span>
-        <span className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-neutral-gray/65">
+        <span className="flex shrink-0 items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-neutral-gray/65">
           <GoogleIcon className="h-3 w-3" />
           Google
         </span>

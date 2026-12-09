@@ -12,7 +12,7 @@ const valueProps: ValueProp[] = [
     icon: Truck,
     title: 'Entrega local',
     description:
-      'Entregamos e instalamos em toda a Grande São Paulo com equipe própria e data combinada.',
+      'Entregamos e instalamos em Londrina e região com equipe própria e data combinada.',
   },
   {
     icon: ShieldCheck,
