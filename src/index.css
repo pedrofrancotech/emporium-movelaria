@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+  }
+
+  body {
+    @apply bg-luxury-cream font-sans text-luxury-black antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-accent-gold/30 text-luxury-black;
+  }
+
+  :focus-visible {
+    outline: 1px solid #c5a065;
+    outline-offset: 4px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-light;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-6 sm:px-10 lg:px-16 xl:px-20;
+  }
+
+  .eyebrow {
+    @apply text-[10px] font-medium uppercase leading-none tracking-[0.32em] text-neutral-gray;
+  }
+
+  .eyebrow-light {
+    @apply text-[10px] font-medium uppercase leading-none tracking-[0.32em] text-luxury-cream/55;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-3 border border-transparent px-7 py-[1.15rem] text-[10px] font-medium uppercase leading-none tracking-[0.24em] transition-all duration-500 ease-luxe;
+  }
+
+  .btn svg {
+    @apply h-3.5 w-3.5 shrink-0;
+  }
+
+  .btn-gold {
+    @apply bg-accent-gold text-luxury-black hover:bg-[#b28f56];
+  }
+
+  .btn-dark {
+    @apply bg-luxury-black text-luxury-cream hover:bg-espresso;
+  }
+
+  .btn-outline-light {
+    @apply border-luxury-cream/35 text-luxury-cream hover:border-luxury-cream hover:bg-luxury-cream hover:text-luxury-black;
+  }
+
+  .btn-outline-dark {
+    @apply border-luxury-black/25 text-luxury-black hover:border-luxury-black hover:bg-luxury-black hover:text-luxury-cream;
+  }
+
+  .btn-whatsapp {
+    @apply border-whatsapp/40 text-luxury-black hover:border-whatsapp hover:bg-whatsapp hover:text-white;
+  }
+
+  .field-label {
+    @apply mb-2 block text-[10px] font-medium uppercase tracking-[0.22em] text-neutral-gray;
+  }
+
+  .field {
+    @apply w-full border-0 border-b border-luxury-black/15 bg-transparent px-0 py-3 font-sans text-sm text-luxury-black transition-colors duration-300 placeholder:text-neutral-gray/45 focus:border-accent-gold focus:outline-none focus:ring-0 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-accent-gold;
+  }
+
+  .link-underline {
+    @apply relative inline-flex items-center gap-2 pb-1 text-[10px] font-medium uppercase tracking-[0.22em] transition-colors duration-300;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute inset-x-0 bottom-0 h-px origin-right scale-x-100 bg-current transition-transform duration-500 ease-luxe;
+  }
+
+  .link-underline:hover::after {
+    @apply origin-left scale-x-0;
+  }
+
+  .skip-link {
+    @apply fixed left-6 top-4 z-[100] -translate-y-24 bg-luxury-black px-5 py-3 text-[10px] uppercase tracking-[0.2em] text-luxury-cream transition-transform duration-300 focus:translate-y-0;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .text-outline-gold {
+    color: #c5a065;
+    -webkit-text-stroke: 0;
+  }
+
+  @supports (-webkit-text-stroke: 1px #000) {
+    .text-outline-gold {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(197, 160, 101, 0.75);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
